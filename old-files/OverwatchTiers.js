@@ -1,5 +1,3 @@
-import UserIds from "./UserIds.js"
-
 const overwatchTiers = {
   GrandMaster1: 0,
   GrandMaster2: 0,
@@ -48,21 +46,4 @@ const tiers = Object.keys(overwatchTiers)
   })
   .reduce((acc, cur) => ({ ...acc, ...cur }), {})
 
-export const memberTiers = {
-  [UserIds.이피]: tiers["Platinum3"],
-  [UserIds.밍키]: tiers["Silver1"],
-  [UserIds.벨로]: tiers["Silver4"],
-  [UserIds.쭈니]: tiers["Silver2"],
-  [UserIds.JW]: tiers["Silver2"],
-  [UserIds.나나]: tiers["Bronze5"],
-  [UserIds.망구]: tiers["Master2"],
-  [UserIds.뱅뱅]: tiers["Platinum5"],
-  [UserIds.죽고]: tiers["Bronze3"],
-  [UserIds.영딜]: tiers["Gold1"],
-  [UserIds.치먹스]: tiers["Silver1"],
-  [UserIds.일리]: tiers["Gold3"],
-  [UserIds.메론빵]: tiers["Silver4"],
-  [UserIds.하닝]: tiers["Silver1"],
-  [UserIds.쩡콩]: tiers["Gold3"],
-  [UserIds.뚜링]: tiers["Diamond5"],
-}
+export const memberTiers = {}

@@ -1,5 +1,6 @@
-import type { Member } from "./guildState"
-import { memberTiers, MAX_TIER_SCORE } from "./overwatchTiers"
+import { memberTiers, MAX_TIER_SCORE } from './overwatchTiers'
+
+import type { Member } from './guildState'
 
 /**
  * DP 기반 팀 밸런싱 알고리즘
@@ -8,14 +9,20 @@ import { memberTiers, MAX_TIER_SCORE } from "./overwatchTiers"
  */
 export const divideTeamByTier = (members: Member[]): [Member[], Member[]] => {
   const n = members.length
-  if (n === 0) return [[], []]
-  if (n === 1) return [members, []]
+  if (n === 0) {
+    return [[], []]
+  }
+  if (n === 1) {
+    return [members, []]
+  }
 
   const half = Math.floor(n / 2)
   const maxTotalScore = half * MAX_TIER_SCORE
 
   // dp[j][k] = j명을 골랐을 때 총 점수가 k인 경우가 가능한가?
-  const dp: boolean[][] = Array.from({ length: half + 1 }, () => new Array(maxTotalScore + 1).fill(false))
+  const dp: boolean[][] = Array.from({ length: half + 1 }, () =>
+    new Array(maxTotalScore + 1).fill(false),
+  )
   dp[0][0] = true
 
   for (let i = 0; i < n; i++) {
@@ -59,7 +66,9 @@ export const divideTeamByTier = (members: Member[]): [Member[], Member[]] => {
   // team1에 못 들어간 나머지는 team2
   const team1Ids = new Set(team1.map((m) => m.id))
   for (const m of members) {
-    if (!team1Ids.has(m.id)) team2.push(m)
+    if (!team1Ids.has(m.id)) {
+      team2.push(m)
+    }
   }
 
   return [team1, team2]
@@ -71,18 +80,24 @@ export const shuffleMembers = <T>(members: T[]): T[] => {
 }
 
 const membersToString = (members: Member[]): string => {
-  return members.map((m) => `<@${m.id}>`).join(", ")
+  return members.map((m) => `<@${m.id}>`).join(', ')
 }
 
 /**
  * 랜덤 팀 생성
  */
 export const genTeam = (teamCount: number, members: Member[]): string => {
-  if (!members.length) return "아직은 멤버가 없어요!"
+  if (!members.length) {
+    return '아직은 멤버가 없어요!'
+  }
 
   let adjustedTeamCount = teamCount
-  if (members.length < teamCount) adjustedTeamCount = members.length
-  if (adjustedTeamCount < 1) return "팀 수가 1보다 작습니다. :("
+  if (members.length < teamCount) {
+    adjustedTeamCount = members.length
+  }
+  if (adjustedTeamCount < 1) {
+    return '팀 수가 1보다 작습니다. :('
+  }
 
   const teamSize = Math.floor(members.length / adjustedTeamCount)
   const shuffled = shuffleMembers(members)
@@ -100,7 +115,7 @@ export const genTeam = (teamCount: number, members: Member[]): string => {
     return extra ? [...team, extra] : team
   })
 
-  return finalTeams.map((team, i) => `**${i + 1}팀:** ${membersToString(team)}`).join("\n")
+  return finalTeams.map((team, i) => `**${i + 1}팀:** ${membersToString(team)}`).join('\n')
 }
 
 /**
@@ -108,7 +123,9 @@ export const genTeam = (teamCount: number, members: Member[]): string => {
  * 점수가 없는 멤버는 랜덤 배치
  */
 export const genTeamByTier = (members: Member[]): string => {
-  if (!members.length) return "아직은 멤버가 없어요!"
+  if (!members.length) {
+    return '아직은 멤버가 없어요!'
+  }
 
   // 티어가 등록된 멤버와 없는 멤버 분리
   const withTier = members.filter((m) => memberTiers[m.id] !== undefined)
@@ -119,17 +136,20 @@ export const genTeamByTier = (members: Member[]): string => {
   // 티어 없는 멤버는 랜덤 배분
   const shuffledExtra = shuffleMembers(withoutTier)
   shuffledExtra.forEach((m, i) => {
-    if (i % 2 === 0) team1.push(m)
-    else team2.push(m)
+    if (i % 2 === 0) {
+      team1.push(m)
+    } else {
+      team2.push(m)
+    }
   })
 
   const lines = [`**1팀:** ${membersToString(team1)}`, `**2팀:** ${membersToString(team2)}`]
 
-  return lines.join("\n")
+  return lines.join('\n')
 }
 
 /** 팀 설정 현황 텍스트 생성 */
 export const genMemberSettingContent = (members: Member[], teamCount: number): string => {
-  const memberStr = members.length ? membersToString(members) : "**없음**"
+  const memberStr = members.length ? membersToString(members) : '**없음**'
   return `팀 수는? **${teamCount}개**\n팀 멤버는? ${memberStr}`
 }

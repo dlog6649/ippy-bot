@@ -1,10 +1,10 @@
-import { SlashCommandBuilder } from "discord.js"
+import { SlashCommandBuilder } from 'discord.js'
 
-import type { Command } from "../../shared/types"
+import type { Command } from '../../shared/types'
 
 module.exports = {
-  data: new SlashCommandBuilder().setName("ping").setDescription("Replies with Pong!"),
+  data: new SlashCommandBuilder().setName('ping').setDescription('Replies with Pong!'),
   async execute(interaction) {
-    await interaction.reply({ content: "Secret Pong!", ephemeral: true })
+    await interaction.reply({ content: 'Secret Pong!', ephemeral: true })
   },
 } satisfies Command
