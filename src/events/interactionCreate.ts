@@ -1,5 +1,5 @@
 import { Events, Interaction } from "discord.js"
-import _ from "lodash"
+import { uniqBy } from "lodash-es"
 
 import { teamMakingRerollBtnId, teamMakingTierRerollBtnId } from "../commands/team-manager/makeTeam"
 import {
@@ -97,7 +97,7 @@ module.exports = {
           resolvedUser?.username ??
           "noname"
 
-        session.members = _.uniqBy(session.members.concat({ nick, id: userId }), "id")
+        session.members = uniqBy(session.members.concat({ nick, id: userId }), "id")
 
         await interaction.update({
           content: "현재 설정된 값이에요~\n" + genMemberSettingContent(session.members, session.teamCount),

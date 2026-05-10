@@ -20,15 +20,15 @@
     "lint:fix": "eslint . --fix"
   },
   "dependencies": {
+    "@types/lodash-es": "4.17.12",
     "axios": "1.16.0",
     "date-fns": "4.1.0",
     "discord-interactions": "4.4.0",
     "discord.js": "14.26.4",
     "express": "5.2.1",
-    "lodash": "4.18.1"
+    "lodash-es": "4.18.1"
   },
   "devDependencies": {
-    "@types/lodash": "^4.17.24",
     "@types/node": "20.12.7",
     "@typescript-eslint/eslint-plugin": "7.4.0",
     "@typescript-eslint/parser": "7.4.0",

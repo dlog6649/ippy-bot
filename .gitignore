@@ -1,3 +1,28 @@
-node_modules
-.env
+# Editor directories and files
+.vscode
+!.vscode/extensions.json
 .idea
+!.idea/codeStyles/*
+!.idea/runConfigurations/*
+.DS_Store
+
+# node_modules (루트 + 모든 워크스페이스)
+**/node_modules/
+
+# build outputs
+**/dist/
+**/build/
+**/.turbo/
+
+# logs
+**/npm-debug.log*
+**/pnpm-debug.log*
+
+# trubo prune --docker 결과물
+out
+
+# ESLint cache
+.eslintcache
+
+# secrets
+.env
