@@ -1,10 +1,14 @@
 import 'dotenv/config'
 import fs from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 
 import { Client, Collection, GatewayIntentBits } from 'discord.js'
 
 import { getToken } from './shared/environments'
+
+const require = createRequire(import.meta.url)
+const __dirname = import.meta.dirname
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] })
 

@@ -23,7 +23,6 @@ export const memberSettingOkBtnId = 'memberSettingOkBtnId'
 export const buildManagementComponents = (
   members: { id: string; nick: string }[],
   interactionId: string,
-  _teamCount: number,
 ) => {
   const teamCountSelectRow = new ActionRowBuilder<StringSelectMenuBuilder>().setComponents(
     new StringSelectMenuBuilder()
@@ -78,7 +77,7 @@ module.exports = {
     const teamCount = getGuildTeamCount(guildId)
 
     const content = '현재 설정된 값이에요\n' + genMemberSettingContent(members, teamCount)
-    const components = buildManagementComponents(members, interaction.id, teamCount)
+    const components = buildManagementComponents(members, interaction.id)
 
     await interaction.reply({ content, components })
   },

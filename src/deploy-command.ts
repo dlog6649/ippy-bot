@@ -1,5 +1,6 @@
 import 'dotenv/config'
 import fs from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 
 import { Routes, REST } from 'discord.js'
@@ -7,6 +8,9 @@ import { Routes, REST } from 'discord.js'
 import { getAppId, getGuildId, getToken } from './shared/environments'
 
 import type { Command } from './shared/types'
+
+const require = createRequire(import.meta.url)
+const __dirname = import.meta.dirname
 
 const commands = []
 // Grab all the command folders from the commands directory you created earlier

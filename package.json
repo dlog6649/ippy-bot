@@ -11,9 +11,9 @@
   "author": "dlog6649@gmail.com",
   "license": "MIT",
   "scripts": {
-    "start": "ts-node --files src/main.ts",
+    "start": "tsx src/main.ts",
     "dev": "nodemon src/main.ts",
-    "register": "ts-node src/deploy-command.ts",
+    "register": "tsx src/deploy-command.ts",
     "ngrok": "ngrok http 3000",
     "test": "echo \"Error: no test specified\" && exit 1",
     "type": "tsc -b",
@@ -41,6 +41,7 @@
     "nodemon": "3.1.14",
     "prettier": "3.6.2",
     "ts-node": "10.9.2",
+    "tsx": "^4.21.0",
     "typescript": "5.9.3",
     "typescript-eslint": "8.43.0"
   },

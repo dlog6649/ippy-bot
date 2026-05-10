@@ -1,4 +1,4 @@
-import { Events, Interaction } from 'discord.js'
+import { Events, ActionRowBuilder, StringSelectMenuBuilder, Interaction } from 'discord.js'
 
 import { uniqBy } from 'lodash-es'
 
@@ -12,6 +12,14 @@ import {
   memberSettingCancelBtnId,
   memberSettingOkBtnId,
 } from '../commands/team-manager/management'
+import { overwatchChallengeBtnId } from '../commands/utility/overwatchChallenge'
+import {
+  getShuffledRPSOptions,
+  getRPSResult,
+  getShuffledOWOptions,
+  getOWResult,
+} from '../shared/games'
+import { getActiveGame, deleteActiveGame } from '../shared/gameState'
 import {
   getGuildMembers,
   getGuildTeamCount,
@@ -220,6 +228,107 @@ module.exports = {
         await interaction.update({
           content: genTeamByTier(members),
         })
+        return
+      }
+
+      // ── 가위바위보: 수락 ──────────────────────────────────────────────────
+      if (componentId.startsWith('accept_button_')) {
+        if (!interaction.isButton()) {
+          return
+        }
+        const gameId = componentId.replace('accept_button_', '')
+
+        const selectRow = new ActionRowBuilder<StringSelectMenuBuilder>().setComponents(
+          new StringSelectMenuBuilder()
+            .setCustomId(`select_choice_${gameId}`)
+            .setOptions(getShuffledRPSOptions()),
+        )
+
+        await interaction.reply({
+          content: 'What is your object of choice?',
+          ephemeral: true,
+          components: [selectRow],
+        })
+
+        try {
+          await interaction.message.delete()
+        } catch (e) {
+          console.error('Failed to delete original message', e)
+        }
+        return
+      }
+
+      // ── 가위바위보: 선택 완료 ─────────────────────────────────────────────
+      if (componentId.startsWith('select_choice_')) {
+        if (!interaction.isStringSelectMenu()) {
+          return
+        }
+        const gameId = componentId.replace('select_choice_', '')
+        const activeGame = getActiveGame(gameId)
+        if (!activeGame) {
+          await interaction.update({
+            content: 'Game not found or already finished.',
+            components: [],
+          })
+          return
+        }
+
+        const userId = interaction.user.id
+        const objectName = interaction.values[0]!
+        const resultStr = getRPSResult(activeGame, { id: userId, objectName })
+        deleteActiveGame(gameId)
+
+        await interaction.update({ content: 'Nice choice!', components: [] })
+        await interaction.followUp({ content: resultStr, ephemeral: false })
+        return
+      }
+
+      // ── 오버워치 대전: 수락 ─────────────────────────────────────────────
+      if (componentId.startsWith(overwatchChallengeBtnId)) {
+        if (!interaction.isButton()) {
+          return
+        }
+        const gameId = componentId.replace(overwatchChallengeBtnId, '')
+
+        const selectRow = new ActionRowBuilder<StringSelectMenuBuilder>().setComponents(
+          new StringSelectMenuBuilder()
+            .setCustomId(`overwatch_select_choice_${gameId}`)
+            .setOptions(getShuffledOWOptions()),
+        )
+
+        await interaction.reply({
+          content: '상대할 영웅을 선택하세요.',
+          ephemeral: true,
+          components: [selectRow],
+        })
+
+        try {
+          await interaction.message.delete()
+        } catch (e) {
+          console.error('Failed to delete original message', e)
+        }
+        return
+      }
+
+      // ── 오버워치 대전: 선택 완료 ─────────────────────────────────────────────
+      if (componentId.startsWith('overwatch_select_choice_')) {
+        if (!interaction.isStringSelectMenu()) {
+          return
+        }
+        const gameId = componentId.replace('overwatch_select_choice_', '')
+        const activeGame = getActiveGame(gameId)
+        if (!activeGame) {
+          await interaction.update({ content: '게임이 없거나 이미 끝났습니다.', components: [] })
+          return
+        }
+
+        const userId = interaction.user.id
+        const objectName = interaction.values[0]!
+        const resultStr = getOWResult(activeGame, { id: userId, objectName })
+        deleteActiveGame(gameId)
+
+        await interaction.update({ content: '좋은 선택입니다!', components: [] })
+        await interaction.followUp({ content: resultStr, ephemeral: false })
         return
       }
     }
