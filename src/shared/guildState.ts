@@ -17,7 +17,8 @@ export const getGuildMembers = (guildId: string): Member[] => {
 }
 
 export const setGuildMembers = (guildId: string, members: Member[]): void => {
-  guilds[guildId] = { ...guilds[guildId], members }
+  const current = guilds[guildId] ?? { members: [], teamCount: INITIAL_TEAM_COUNT }
+  guilds[guildId] = { ...current, members }
 }
 
 export const getGuildTeamCount = (guildId: string): number => {
@@ -25,7 +26,8 @@ export const getGuildTeamCount = (guildId: string): number => {
 }
 
 export const setGuildTeamCount = (guildId: string, teamCount: number): void => {
-  guilds[guildId] = { ...guilds[guildId], teamCount }
+  const current = guilds[guildId] ?? { members: [], teamCount: INITIAL_TEAM_COUNT }
+  guilds[guildId] = { ...current, teamCount }
 }
 
 export { INITIAL_TEAM_COUNT }

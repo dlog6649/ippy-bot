@@ -2,7 +2,7 @@ import 'dotenv/config'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { Client, Collection, Events, GatewayIntentBits } from 'discord.js'
+import { Client, Collection, GatewayIntentBits } from 'discord.js'
 
 import { getToken } from './shared/environments'
 

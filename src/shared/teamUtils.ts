@@ -23,13 +23,13 @@ export const divideTeamByTier = (members: Member[]): [Member[], Member[]] => {
   const dp: boolean[][] = Array.from({ length: half + 1 }, () =>
     new Array(maxTotalScore + 1).fill(false),
   )
-  dp[0][0] = true
+  dp[0]![0] = true
 
   for (let i = 0; i < n; i++) {
-    const score = Math.round(memberTiers[members[i].id] ?? 0)
+    const score = Math.round(memberTiers[members[i]!.id] ?? 0)
     for (let j = half; j > 0; j--) {
       for (let k = maxTotalScore; k >= score; k--) {
-        dp[j][k] = dp[j][k] || dp[j - 1][k - score]
+        dp[j]![k] = dp[j]![k] || dp[j - 1]![k - score]!
       }
     }
   }
@@ -39,7 +39,7 @@ export const divideTeamByTier = (members: Member[]): [Member[], Member[]] => {
   let team1Score = 0
   let bestDiff = Infinity
   for (let k = 0; k <= maxTotalScore; k++) {
-    if (dp[half][k]) {
+    if (dp[half]![k]) {
       const diff = Math.abs(totalScore - 2 * k)
       if (diff < bestDiff) {
         bestDiff = diff
@@ -55,9 +55,9 @@ export const divideTeamByTier = (members: Member[]): [Member[], Member[]] => {
   let membersLeft = half
 
   for (let i = n - 1; i >= 0 && membersLeft > 0; i--) {
-    const score = Math.round(memberTiers[members[i].id] ?? 0)
-    if (remaining >= score && membersLeft - 1 >= 0 && dp[membersLeft - 1][remaining - score]) {
-      team1.push(members[i])
+    const score = Math.round(memberTiers[members[i]!.id] ?? 0)
+    if (remaining >= score && membersLeft - 1 >= 0 && dp[membersLeft - 1]![remaining - score]) {
+      team1.push(members[i]!)
       remaining -= score
       membersLeft--
     }

@@ -75,7 +75,11 @@ module.exports = {
         }
         const prevId = componentId.replace(memberSettingTeamCountSelectId, '')
         const session = getSession(prevId, guildId)
-        session.teamCount = Number(interaction.values[0])
+        const teamCountVal = interaction.values[0]
+        if (!teamCountVal) {
+          return
+        }
+        session.teamCount = Number(teamCountVal)
 
         await interaction.update({
           content:
@@ -94,6 +98,9 @@ module.exports = {
         const session = getSession(prevId, guildId)
 
         const userId = interaction.values[0]
+        if (!userId) {
+          return
+        }
         const resolvedMember = interaction.members.get(userId)
         const resolvedUser = interaction.users.get(userId)
 
@@ -122,6 +129,9 @@ module.exports = {
         const session = getSession(prevId, guildId)
 
         const userId = interaction.values[0]
+        if (!userId) {
+          return
+        }
         session.members = session.members.filter((m) => m.id !== userId)
 
         await interaction.update({

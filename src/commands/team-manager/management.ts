@@ -7,7 +7,7 @@ import {
   UserSelectMenuBuilder,
 } from 'discord.js'
 
-import { getGuildMembers, getGuildTeamCount, INITIAL_TEAM_COUNT } from '../../shared/guildState'
+import { getGuildMembers, getGuildTeamCount } from '../../shared/guildState'
 import { genMemberSettingContent } from '../../shared/teamUtils'
 
 import type { Command } from '../../shared/types'
@@ -23,7 +23,7 @@ export const memberSettingOkBtnId = 'memberSettingOkBtnId'
 export const buildManagementComponents = (
   members: { id: string; nick: string }[],
   interactionId: string,
-  teamCount: number,
+  _teamCount: number,
 ) => {
   const teamCountSelectRow = new ActionRowBuilder<StringSelectMenuBuilder>().setComponents(
     new StringSelectMenuBuilder()
@@ -35,7 +35,7 @@ export const buildManagementComponents = (
   const userSelectRow = new ActionRowBuilder<UserSelectMenuBuilder>().setComponents(
     new UserSelectMenuBuilder()
       .setCustomId(`${memberSettingAddSelectId}${interactionId}`)
-      .setPlaceholder('유저를 선택하여 추가해주세요.'),
+      .setPlaceholder('유저를 선택하여 추가하세요.'),
   )
 
   const btnsRow = new ActionRowBuilder<ButtonBuilder>().setComponents([
@@ -60,7 +60,7 @@ export const buildManagementComponents = (
     const delSelectRow = new ActionRowBuilder<StringSelectMenuBuilder>().setComponents(
       new StringSelectMenuBuilder()
         .setCustomId(`${memberSettingDelSelectId}${interactionId}`)
-        .setPlaceholder('유저를 선택하여 삭제하십쇼!')
+        .setPlaceholder('유저를 선택하여 삭제하세요.')
         .setOptions(members.map((m) => ({ label: m.nick, value: m.id }))),
     )
     rows.push(delSelectRow)
@@ -77,7 +77,7 @@ module.exports = {
     const members = getGuildMembers(guildId)
     const teamCount = getGuildTeamCount(guildId)
 
-    const content = '현재 설정된 값이에요~\n' + genMemberSettingContent(members, teamCount)
+    const content = '현재 설정된 값이에요\n' + genMemberSettingContent(members, teamCount)
     const components = buildManagementComponents(members, interaction.id, teamCount)
 
     await interaction.reply({ content, components })
